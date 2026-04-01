@@ -1,0 +1,13 @@
+group,flood_status,n_pipes
+1,AWD-like / intermittent drying,15
+1,continuous flooded,20
+2,AWD-like / intermittent drying,20
+2,continuous flooded,10
+3,AWD-like / intermittent drying,10
+3,continuous flooded,10
+4,AWD-like / intermittent drying,5
+4,continuous flooded,7
+5,AWD-like / intermittent drying,10
+5,continuous flooded,10
+6,AWD-like / intermittent drying,3
+6,continuous flooded,7

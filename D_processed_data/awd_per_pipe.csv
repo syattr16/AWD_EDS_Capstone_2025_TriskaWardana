@@ -1,0 +1,128 @@
+pipe_no,group,wet,somewhat dry,extreme dry,awd_times,flood_status
+1,1,1,3,1,4,AWD-like / intermittent drying
+2,1,6,1,2,3,continuous flooded
+3,1,2,0,0,0,continuous flooded
+4,1,2,0,0,0,continuous flooded
+5,1,2,4,1,5,AWD-like / intermittent drying
+6,1,7,2,1,3,continuous flooded
+7,1,6,0,0,0,continuous flooded
+8,1,2,5,1,6,AWD-like / intermittent drying
+9,1,2,0,0,0,continuous flooded
+10,1,3,1,0,1,continuous flooded
+11,1,0,1,0,1,AWD-like / intermittent drying
+12,1,0,1,1,2,AWD-like / intermittent drying
+13,1,2,0,2,2,AWD-like / intermittent drying
+14,1,2,2,0,2,AWD-like / intermittent drying
+15,1,3,2,0,2,continuous flooded
+16,1,2,0,1,1,continuous flooded
+17,1,1,4,4,8,AWD-like / intermittent drying
+18,1,1,1,3,4,AWD-like / intermittent drying
+19,1,2,5,0,5,AWD-like / intermittent drying
+20,1,3,0,0,0,continuous flooded
+21,1,4,1,2,3,continuous flooded
+22,1,12,0,1,1,continuous flooded
+23,1,5,0,3,3,continuous flooded
+24,1,6,0,2,2,continuous flooded
+25,1,3,1,3,4,AWD-like / intermittent drying
+26,1,2,4,1,5,AWD-like / intermittent drying
+27,1,3,4,0,4,AWD-like / intermittent drying
+28,1,3,3,0,3,AWD-like / intermittent drying
+29,1,1,5,1,6,AWD-like / intermittent drying
+30,1,6,0,1,1,continuous flooded
+31,1,4,0,0,0,continuous flooded
+32,1,4,0,0,0,continuous flooded
+33,1,3,1,0,1,continuous flooded
+34,1,6,0,0,0,continuous flooded
+35,1,4,0,0,0,continuous flooded
+36,2,5,4,1,5,AWD-like / intermittent drying
+37,2,3,2,1,3,AWD-like / intermittent drying
+38,2,5,4,0,4,continuous flooded
+39,2,3,3,0,3,AWD-like / intermittent drying
+40,2,4,3,1,4,AWD-like / intermittent drying
+41,2,3,1,0,1,continuous flooded
+42,2,5,2,0,2,continuous flooded
+43,2,2,3,0,3,AWD-like / intermittent drying
+44,2,4,1,0,1,continuous flooded
+45,2,6,1,0,1,continuous flooded
+46,2,4,1,0,1,continuous flooded
+47,2,2,2,2,4,AWD-like / intermittent drying
+48,2,2,1,3,4,AWD-like / intermittent drying
+49,2,3,1,0,1,continuous flooded
+50,2,3,1,5,6,AWD-like / intermittent drying
+51,2,1,5,4,9,AWD-like / intermittent drying
+52,2,1,5,1,6,AWD-like / intermittent drying
+53,2,1,2,5,7,AWD-like / intermittent drying
+54,2,0,4,5,9,AWD-like / intermittent drying
+55,2,1,5,1,6,AWD-like / intermittent drying
+56,2,1,4,4,8,AWD-like / intermittent drying
+57,2,4,3,0,3,continuous flooded
+58,2,3,6,1,7,AWD-like / intermittent drying
+59,2,2,3,3,6,AWD-like / intermittent drying
+60,2,2,5,2,7,AWD-like / intermittent drying
+61,2,1,8,4,12,AWD-like / intermittent drying
+62,2,0,3,3,6,AWD-like / intermittent drying
+63,2,3,1,0,1,continuous flooded
+64,2,4,1,0,1,continuous flooded
+65,2,2,3,0,3,AWD-like / intermittent drying
+66,3,0,6,1,7,AWD-like / intermittent drying
+67,3,1,5,2,7,AWD-like / intermittent drying
+68,3,6,2,0,2,continuous flooded
+69,3,1,1,0,1,AWD-like / intermittent drying
+70,3,2,2,0,2,AWD-like / intermittent drying
+71,3,3,1,0,1,continuous flooded
+72,3,6,1,0,1,continuous flooded
+73,3,3,4,0,4,AWD-like / intermittent drying
+74,3,1,1,0,1,AWD-like / intermittent drying
+75,3,2,2,0,2,AWD-like / intermittent drying
+76,3,2,1,0,1,continuous flooded
+77,3,3,1,0,1,continuous flooded
+78,3,3,1,0,1,continuous flooded
+79,3,2,1,0,1,continuous flooded
+80,3,5,5,0,5,AWD-like / intermittent drying
+81,3,3,1,0,1,continuous flooded
+82,3,2,5,0,5,AWD-like / intermittent drying
+83,3,3,1,0,1,continuous flooded
+84,3,2,1,0,1,continuous flooded
+85,3,2,2,0,2,AWD-like / intermittent drying
+86,4,2,0,0,0,continuous flooded
+87,4,5,1,0,1,continuous flooded
+88,4,1,0,0,0,continuous flooded
+89,4,2,4,0,4,AWD-like / intermittent drying
+90,4,2,3,2,5,AWD-like / intermittent drying
+91,4,4,1,0,1,continuous flooded
+92,4,5,1,0,1,continuous flooded
+93,4,2,2,0,2,AWD-like / intermittent drying
+94,4,1,2,0,2,AWD-like / intermittent drying
+95,4,2,0,0,0,continuous flooded
+96,4,2,1,0,1,continuous flooded
+97,4,2,4,0,4,AWD-like / intermittent drying
+98,5,3,0,0,0,continuous flooded
+99,5,0,1,0,1,AWD-like / intermittent drying
+100,5,1,1,0,1,AWD-like / intermittent drying
+102,5,2,0,0,0,continuous flooded
+103,5,0,3,0,3,AWD-like / intermittent drying
+104,5,3,2,0,2,continuous flooded
+105,5,2,1,0,1,continuous flooded
+106,5,1,1,0,1,AWD-like / intermittent drying
+107,5,0,2,0,2,AWD-like / intermittent drying
+108,5,1,2,0,2,AWD-like / intermittent drying
+109,5,0,3,0,3,AWD-like / intermittent drying
+111,5,1,0,0,0,continuous flooded
+112,5,1,0,0,0,continuous flooded
+113,5,2,9,0,9,AWD-like / intermittent drying
+114,5,2,0,0,0,continuous flooded
+115,5,0,1,1,2,AWD-like / intermittent drying
+116,5,1,0,0,0,continuous flooded
+117,5,1,0,0,0,continuous flooded
+119,5,1,2,2,4,AWD-like / intermittent drying
+120,5,1,0,0,0,continuous flooded
+121,6,3,1,0,1,continuous flooded
+122,6,3,0,0,0,continuous flooded
+123,6,2,3,0,3,AWD-like / intermittent drying
+124,6,2,1,0,1,continuous flooded
+125,6,1,0,4,4,AWD-like / intermittent drying
+126,6,3,0,0,0,continuous flooded
+127,6,3,2,0,2,continuous flooded
+128,6,1,0,0,0,continuous flooded
+129,6,1,0,0,0,continuous flooded
+130,6,3,2,2,4,AWD-like / intermittent drying

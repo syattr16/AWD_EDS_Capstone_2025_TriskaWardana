@@ -1,0 +1,350 @@
+# ==========================================================
+# AWD Water Monitoring – Load & Clean Script
+# Author: Triska
+# Project: Capstone – Monitoring Design & Representativeness
+# ==========================================================
+
+# -----------------------------
+# 1. Load Required Libraries
+# -----------------------------
+install.packages("janitor")
+install.packages("patchwork")
+library(tidyverse)
+library(readxl)
+library(janitor)
+library(ggplot2)
+library(patchwork)
+
+# -----------------------------
+# 2. Load Data
+# -----------------------------
+# Assumes folder structure:
+# capstone/
+#   data/
+#     cobacoba1.xlsx
+setwd("C:/Users/Triska.Wardana/Downloads/capstone EDS-20260123T055001Z-1-001/capstone EDS")
+getwd()
+df_raw <- read_csv("cobacoba1.csv")
+
+# Clean column names (DAP -> dap, Pipe 1 -> pipe_1)
+df <- df_raw %>%
+  clean_names()
+
+# Inspect structure
+glimpse(df)
+names(df)
+
+# Identify DAS columns
+das_cols <- names(df)[str_detect(names(df), "^das")]
+
+# Reshape wide -> long
+water_long <- df %>%
+  pivot_longer(
+    cols = all_of(das_cols),
+    names_to = "das",
+    values_to = "water_cm"
+  ) %>%
+  mutate(
+    das = as.numeric(str_extract(das, "\\d+")),
+    water_cm = as.numeric(water_cm)
+  )
+
+glimpse(water_long)
+
+# Step 1: Force all DAS columns to character
+df_clean <- df %>%
+  mutate(across(matches("^das_\\d+$"), as.character))
+
+# -----------------------------
+# 3 Reshape Wide → Long
+# -----------------------------
+# Assumes first column is dap, rest are pipe columns
+
+water_long <- df_clean %>%
+  pivot_longer(
+    cols = matches("^das_\\d+$"),
+    names_to = "das",
+    values_to = "water_cm"
+  ) %>%
+  mutate(
+    das = as.integer(str_remove(das, "das_")),         # "das_15" -> 15
+    water_cm = suppressWarnings(as.numeric(water_cm))  # force numeric; non-numeric -> NA
+  ) %>%
+  arrange(pipe_no, das)
+
+glimpse(water_long)
+head(water_long)
+
+# -----------------------------
+# 5. Missing Data Check
+# -----------------------------
+missing_summary <- water_long %>%
+  summarise(
+    total_obs = n(),
+    missing_obs = sum(is.na(water_cm)),
+    missing_pct = mean(is.na(water_cm))
+  )
+
+print(missing_summary)
+
+pipe_na_summary <- water_rain %>%
+  group_by(pipe_no) %>%
+  summarise(
+    missing_count = sum(is.na(water_cm)),
+    total_obs = n()
+  )
+
+pipes_complete <- pipe_na_summary %>%
+  filter(missing_count == 0)
+
+
+pipes_complete
+
+# Missing by pipe
+test_miss_1 <- water_long %>%
+  group_by(pipe_no) %>%
+  summarise(
+    missing_pct = mean(is.na(water_cm))
+  ) %>%
+  arrange(desc(missing_pct))
+
+print(test_miss_1)
+
+# Missing by DAS
+test_miss_2 <- water_long %>%
+  group_by(das) %>%
+  summarise(
+    missing_pct = mean(is.na(water_cm))
+  )
+
+print(test_miss_2)
+
+# Missing at random
+test_miss_3 <- water_long %>%
+  group_by(pipe_no) %>%
+  arrange(das, .by_group = TRUE) %>%
+  mutate(
+    prev_value = lag(water_cm),
+    missing_flag = as.numeric(is.na(water_cm))
+  ) %>%
+  summarise(
+    cor_missing_prev = cor(missing_flag,
+                           prev_value,
+                           use = "complete.obs")
+  )
+# -----------------------------
+# Visual of missingness
+# -----------------------------
+# --- Plot 1: Missing by Pipe ---
+p1 <- ggplot(test_miss_1,
+             aes(x = reorder(pipe_no, missing_pct),
+                 y = missing_pct)) +
+  geom_col() +
+  coord_flip() +
+  labs(title = "Missing by Pipe",
+       x = "Pipe",
+       y = "Prop Missing") +
+  theme_minimal()
+
+# --- Plot 2: Missing by DAS ---
+p2 <- ggplot(test_miss_2,
+             aes(x = das, y = missing_pct)) +
+  geom_line() +
+  labs(title = "Missing by DAS",
+       x = "DAS",
+       y = "Prop Missing") +
+  theme_minimal()
+
+# --- Plot 3: Missing ~ Previous Value ---
+p3 <- ggplot(test_miss_3,
+             aes(x = reorder(pipe_no, cor_missing_prev),
+                 y = cor_missing_prev)) +
+  geom_col() +
+  coord_flip() +
+  labs(title = "Missing vs Previous Value",
+       x = "Pipe",
+       y = "Correlation") +
+  theme_minimal()
+
+
+# output of missingness visual 
+
+p1
+p2
+p3
+
+# -----------------------------
+# 6. AWD Threshold Indicator
+# -----------------------------
+# AWD trigger at -15 cm
+
+water_long <- water_long %>%
+  mutate(
+    awd_trigger = water_cm <= -15
+  )
+
+# Count triggers per pipe
+awd_summary <- water_long %>%
+  group_by(pipe_id) %>%
+  summarise(
+    trigger_days = sum(awd_trigger, na.rm = TRUE)
+  )
+
+print(awd_summary)
+
+# -----------------------------
+# 7. Quick Visualization
+# -----------------------------
+ggplot(water_long, aes(x = dap, y = water_cm, group = pipe_id)) +
+  geom_line(alpha = 0.2) +
+  geom_hline(yintercept = -15, linetype = "dashed") +
+  labs(
+    title = "Water Levels Across Pipes (AWD Threshold Shown)",
+    x = "Days After Planting (DAP)",
+    y = "Water Level (cm)"
+  ) +
+  theme_minimal()
+
+
+#check if the pattern of water has mathcing pattern with weather pattern
+
+# load summary of daily rainfal 
+library(readr)
+rain_DAS <- read_csv ("daily_rainfall_summary_DAS.csv")
+glimpse(rain_DAS)
+
+#merge rainfall with main data of water
+water_rain <- water_long %>%
+  left_join(rain_DAS, by = "das")
+glimpse(water_rain)
+
+#cor of rainfall- water, with 1 pipe
+ rain_test_pipe1 <- water_rain %>%
+  filter(pipe_no == 1)
+
+ggplot(rain_test_pipe1 ,
+       aes(x = daily_total_mm,
+           y = water_cm)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  theme_minimal()
+
+#test for lag of pipe 1
+
+pipe1 <- water_rain %>%
+  filter(pipe_no == 1) %>%
+  arrange(das) %>%
+  mutate(
+    rain_lag1 = lag(daily_total_mm, 1),
+    rain_lag2 = lag(daily_total_mm, 2),
+    rain_lag3 = lag(daily_total_mm, 3)
+  )
+cor(pipe1$water_cm, pipe1$daily_total_mm, use="complete.obs")
+cor(pipe1$water_cm, pipe1$rain_lag1, use="complete.obs")
+cor(pipe1$water_cm, pipe1$rain_lag2, use="complete.obs")
+cor(pipe1$water_cm, pipe1$rain_lag3, use="complete.obs")
+
+#test pipe with soil data 
+test_pipes_soil <- c(5,16,42,71,110)
+
+water_rain %>%
+  filter(pipe_no %in% test_pipes_soil) %>%
+  group_by(pipe_no) %>%
+  summarise(
+    cor_rain = cor(water_cm, daily_total_mm, use="complete.obs")
+  )
+  lm(cor_rain ~ clay + sand + silt)
+
+
+  #groupppppinggg
+
+water_rain <- water_rain %>%
+  mutate(
+    group =
+      case_when(
+        pipe_no <= 35 ~ 1,
+        pipe_no <= 65 ~ 2,
+        pipe_no <= 85 ~ 3,
+        pipe_no <= 97 ~ 4,
+        pipe_no <= 120 ~ 5,
+        pipe_no <= 130 ~ 6
+      )
+  )
+
+  table(water_rain$group)
+water_rain %>%
+  group_by(group) %>%
+  summarise(
+    missing = sum(is.na(water_cm)),
+    total = n(),
+    pct_missing = missing / total
+  )
+
+group_missing <- water_rain %>%
+  group_by(group, das) %>%
+  summarise(
+    missing_pct = mean(is.na(water_cm)),
+    .groups = "drop"
+  )
+
+  ggplot(group_missing, aes(x = das, y = factor(group), fill = missing_pct)) +
+  geom_tile() +
+  theme_minimal()
+  
+
+  #step 1: temporal interpoaltion 
+  library(zoo)
+
+water_rain <- water_rain %>%
+  group_by(pipe_no) %>%
+  arrange(das) %>%
+  mutate(
+    water_temporal = zoo::na.approx(water_cm, na.rm = FALSE)
+  ) %>%
+  ungroup()
+
+  #step 2: spatial interpolation within groups
+water_rain <- water_rain %>%
+  group_by(group, das) %>%
+  mutate(
+    water_spatial =
+      ifelse(
+        is.na(water_temporal),
+        mean(water_temporal, na.rm = TRUE),
+        water_temporal
+      )
+  ) %>%
+  ungroup()
+
+
+#step3: final imputed dataset 
+water_rain <- water_rain %>%
+  mutate(
+    water_imputed = water_spatial
+  )
+
+sum(is.na(water_rain$water_imputed))
+
+#global mean per DAS
+
+water_rain <- water_rain %>%
+  group_by(das) %>%
+  mutate(
+    water_final =
+      ifelse(
+        is.na(water_spatial),
+        mean(water_spatial, na.rm = TRUE),
+        water_spatial
+      )
+  ) %>%
+  ungroup()
+
+sum(is.na(water_rain$water_final))
+
+
+write_csv(water_rain, "water_dataset_imputed.csv")
+# ==========================================================
+# End of Script
+# ==========================================================
+
+

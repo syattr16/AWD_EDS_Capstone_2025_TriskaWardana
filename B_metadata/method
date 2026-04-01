@@ -1,0 +1,133 @@
+# Methodology
+
+## Overview
+
+This project develops a semi-automated analytical pipeline to detect Alternate Wetting and Drying (AWD) practices in paddy rice systems using field water-level monitoring data. The approach addresses incomplete datasets by combining data reconstruction and event-based analysis to infer irrigation behavior and drying cycles relevant for carbon Measurement, Reporting, and Verification (MRV).
+
+The analytical framework is conceptually informed by soil–water retention theory and field-scale hydrological models that describe water storage, movement, and irrigation dynamics in paddy systems.
+
+---
+
+## Analytical Workflow
+
+### 1. Data Cleaning and Reshaping
+
+Raw water-level data, originally recorded in wide format (e.g., `das_1`, `das_2`, …), were cleaned and transformed into a long format with one observation per pipe per day. This structure enables time-series analysis and integration with rainfall data.
+
+---
+
+### 2. Missing Data Assessment
+
+Missingness was quantified across the dataset (~30% missing observations) by calculating total missing values and proportions. Missing data were further analyzed at:
+
+* **Pipe level**: to identify spatial variability in data completeness
+* **Temporal level (DAS)**: to detect periods with higher missingness
+
+Additionally, an exploratory diagnostic was conducted by evaluating the correlation between missing values and the previous day’s water level. This provides an indication of whether missingness may be related to hydrological conditions rather than purely random.
+
+---
+
+### 3. Hybrid Imputation Strategy
+
+Missing water-level values were reconstructed using a three-step approach:
+
+* **Temporal interpolation** within each pipe using linear interpolation
+* **Spatial interpolation** using group-level averages at each time step
+* **Fallback imputation** using field-wide averages where gaps remained
+
+This approach assumes that water dynamics exhibit both temporal continuity and spatial similarity. These assumptions are consistent with soil–water retention behavior and water-holding capacity relationships described in soil physics and hydrological literature.
+
+---
+
+### 4. Irrigation Event Detection
+
+Irrigation events were identified as significant increases in water level between consecutive days (≥ 5 cm), representing external water input into the field.
+
+This event-based approach reflects the water balance dynamics of paddy systems, where water depth is influenced by irrigation, rainfall, infiltration, and drainage processes.
+
+---
+
+### 5. AWD Event Identification
+
+AWD events were defined as irrigation events that occur after a period of drying. Drying conditions were determined based on water level thresholds, and events were classified according to the pre-irrigation condition.
+
+This operational definition reflects the fundamental principle of AWD irrigation, which alternates between wet and dry soil conditions to reduce methane emissions.
+
+---
+
+### 6. Aggregation and Interpretation
+
+Results were summarized at both pipe and group levels. Each pipe was analyzed for:
+
+* Number of AWD events
+* Irrigation frequency
+* Flooding persistence
+
+These indicators were used to classify irrigation behavior and assess AWD performance across the study area.
+
+---
+
+## Operational Definitions and Classification Criteria
+
+### Daily Water Status
+
+* **Wet day**: water level > 0 cm
+* **Dry day**: water level ≤ 0 cm
+
+These thresholds represent whether standing water is present above the soil surface.
+
+---
+
+### Irrigation and AWD Events
+
+* **Irrigation event**: increase in water level ≥ 5 cm between consecutive days
+* **AWD-like event**: irrigation applied after non-wet conditions (i.e., dry or partially dry states)
+
+---
+
+### Field-Level Classification
+
+Each monitoring pipe was classified based on AWD frequency and flooding persistence:
+
+* **CF-like (Continuous Flooded-like)**
+  No AWD cycles detected (irrigation occurs under consistently wet conditions)
+
+* **Continuous Flooded (CF)**
+  Wet streak ≥ 20 consecutive days
+  (accounts for sustained flooding, including rainfall influence)
+
+* **Moderate AWD**
+  1–2 AWD cycles
+
+* **Strong / Extreme AWD**
+  ≥ 3 AWD cycles
+
+---
+
+## Assumptions
+
+* AWD threshold is defined as water level ≤ -15 cm, representing a commonly used field indicator of sufficient soil drying
+* Irrigation events are identified when water level increases by ≥ 5 cm
+* Missing data are assumed to be Missing At Random (MAR)
+* Pipe grouping approximates spatial similarity across fields
+* Daily observations are sufficient to capture irrigation dynamics
+
+---
+
+## Limitations
+
+* Imputation may smooth extreme drying events, potentially underestimating AWD intensity
+* Irrigation detection relies on a fixed threshold and may not capture all irrigation events
+* Spatial grouping does not explicitly account for hydrological connectivity
+* Daily resolution may miss short-duration irrigation events
+* Rainfall is not fully integrated into the imputation model
+* AWD classification is heuristic and represents an approximation of field practices
+
+---
+
+## References
+
+* https://link.springer.com/article/10.1007/s12665-024-11755-3
+* https://www.sciencedirect.com/science/article/abs/pii/S0304380025000286
+* https://link.springer.com/article/10.1007/s40003-018-0376-9
+* https://doi.org/10.3390/su15119106

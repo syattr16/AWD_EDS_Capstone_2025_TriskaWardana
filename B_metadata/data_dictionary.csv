@@ -1,0 +1,21 @@
+variable,description,unit
+pipe_no,Unique identifier for each monitoring pipe,NA
+das,Days after sowing representing time index of observations,days
+water_cm,Observed water level measured in perforated field pipe relative to soil surface,cm
+water_temporal,Water level after temporal interpolation within each pipe,cm
+water_spatial,Water level after spatial interpolation using group-level averages,cm
+water_final,Final imputed water level used for analysis after hybrid imputation,cm
+daily_total_mm,Total daily rainfall aggregated from hourly measurements,mm
+group,Pipe grouping used to approximate spatial similarity for imputation,NA
+water_diff,Day-to-day change in water level (current minus previous day),cm
+wet_day,Indicator of standing water presence (water_final > 0 cm),boolean
+dry_day,Indicator of non-flooded condition (water_final ≤ 0 cm),boolean
+irrigation_event,Indicator of irrigation defined as increase in water level ≥ 5 cm between consecutive days,boolean
+drying_day,Indicator that water level decreased compared to previous day (water_diff < 0),boolean
+pre3_min,Minimum water level observed in the three days prior to irrigation event,cm
+dryness_class,Classification of pre-irrigation condition (wet / somewhat dry / extreme dry),category
+awd_times,Number of AWD events per pipe defined as irrigation following dry conditions,count
+wet_streak,Number of consecutive wet days within a continuous flooding period,days
+max_wet_streak,Maximum number of consecutive wet days per pipe,days
+flood_status,Classification of pipe behavior (continuous flooded or AWD-like),category
+irrigation_class,Final classification of irrigation regime (continuous flooded, moderate AWD, extreme AWD, no AWD detected),category
